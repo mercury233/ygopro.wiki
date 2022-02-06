@@ -1,0 +1,119 @@
+草稿
+
+***
+## 准备工作
+
+### 下载
+一个可以正常使用的YGOPro发行版，用以获取**卡片数据库和卡图**，其中数据库是必备的
+
+**VS2019**（https://visualstudio.microsoft.com/zh-hans/vs/community/）
+
+（VS2015及以上版本理论上可以用，未测试）
+
+**DirectX SDK**（https://www.microsoft.com/en-us/download/details.aspx?id=6812）
+
+**git for windows**（https://gitforwindows.org/）
+
+（并且拥有github账号和SSH的key）
+
+**premake5**（https://github.com/premake/premake-core/releases）
+
+（cmake近期无人维护）
+
+依赖库的安装目前在windows上没有成熟的解决方案，所以建议手工下载并静态编译
+
+**libevent-2.0.22**（https://github.com/libevent/libevent/releases/download/release-2.0.22-stable/libevent-2.0.22-stable.tar.gz）
+
+（只有这个版本被测试过，新的版本可能可以用）
+
+**FreeType**（https://sourceforge.net/projects/freetype/files/）
+
+（windows版需要复制一个文件夹到源码目录，脚本已经写到premake里）
+
+**Irrlicht-1.8.5**（https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip）
+
+（只有这个版本被测试过，新的版本可能可以用）
+
+**Lua-5.4**（https://www.lua.org/download.html）
+
+（不支持5.2及更早的版本）
+
+**SQLite**（https://www.sqlite.org/download.html）
+
+**irrKlang**（https://www.ambiera.com/irrklang/downloads.html）
+
+（非开源，下载32位版。可在premake5.lua中修改USE_IRRKLANG来禁用，结果就是没有声音）
+
+### 下载代码库
+
+使用`git clone`即可，clone时加`--recursive`来同时克隆子模块，或者完成后运行`git submodule update --init`
+
+进入两个子模块文件夹checkout到master
+
+## 安装依赖库
+
+* 将下载的libevent解压到项目文件夹，重命名为event
+
+* 将下载的freetype解压到项目文件夹，重命名为freetype
+
+* 将下载的irrlicht解压到项目文件夹，重命名为irrlicht
+
+* 将下载的lua解压到项目文件夹，重命名为lua
+
+* 将下载的sqlite解压到项目文件夹，重命名为sqlite3（注意有个3）
+
+* 将premake文件夹内所有文件夹复制到项目文件夹，其中包含了项目的描述文件，可以自行修改完善
+
+### 为irrlicht打中文补丁
+
+原版irrlicht不支持中文复制粘贴，不支持输入法，需要打补丁，进入irrlicht文件夹运行
+
+`patch -p1 < irrlicht.patch`
+
+### 用premake生成VS项目文件
+
+安装premake5.exe并添加到path，或者直接放到项目文件夹，然后运行
+
+`premake5 vs2019`
+
+就可以用VS打开build文件夹里的YGOPro.sln解决方案并编译了
+
+## 调试运行
+
+将生成的ygopro.exe放到项目根目录，并且保证文件夹里有数据库（cards.cdb）和deck文件夹和replay文件夹，和irrklang的dll（从irrklang\bin\win32-visualStudio复制）
+
+建议在VS中指定工作目录为你正在使用的YGOPro目录以便直接调试
+
+### 使用irrklang pro
+
+irrklang是商业软件，但其所有功能都是免费的，只是免费版发布的时候必须带dll不能静态编译，所以没必要使用它的pro版
+
+如果一定要用，购买后可以把plugins里的ikpMP3一起编译了，具体过程略
+
+但在VS中调试时要用免费版的lib，pro版的lib不支持调试
+
+## 常见问题
+
+### clone时报ssh错误
+
+自行查找设置ssh key的方法
+
+### 报dxsdk
+
+安装dxsdk
+
+### 一大堆lua函数link不上
+
+lua必须用C++编译，不能用C编译，很多预编译的lua都是C编译的所以不行
+
+### 找不到irrklang.dll
+
+从irrklang\bin\win32-visualStudio复制那3个dll到ygopro文件夹
+
+### 不支持XP系统
+
+在vs的installer里选择安装v141的xp支持，在premake里改
+
+### linux编译后不能使用中文输入法
+
+irrlicht不支持，help wanted
