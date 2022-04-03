@@ -11,7 +11,7 @@ Draft
 
 * [Visual Studio](https://visualstudio.microsoft.com/vs/community/)
 
-  VS2015 and above versions can be used theoretically. During installation, select **C++ desktop development**
+  VS2015 and above versions can be used theoretically. During installation, select **Desktop development with C++**
 
 * [DirectX SDK](https://www.microsoft.com/en-US/download/details.aspx?id=6812)
 
@@ -137,9 +137,9 @@ At this time, the directory structure should look like this after omitting redun
 
 ## Run and Debug
 
-Copy `cards.cdb` and the `pics` folders, the `deck` folder and the 'replay' folder from the distribution to the project root directory
+Copy `cards.cdb` and the `pics` folder, the `deck` folder and the `replay` folder from the distribution to the project root directory
 
-Copy the 3 dll of irrklang from `irrklang\bin\win32-visualStudio` to the project root directory
+Copy the 3 DLL of irrklang from `irrklang\bin\win32-visualStudio` to the project root directory
 
 Then copy `ygopro.exe` generated in `bin\release` or `bin\debug` to the project root directory to run
 
