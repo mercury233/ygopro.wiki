@@ -31,9 +31,9 @@
 
   只有这个版本被测试过，新的版本可能可以用
 
-* [FreeType](https://sourceforge.net/projects/freetype/files/)
+* [FreeType-2.12.0](https://sourceforge.net/projects/freetype/files/freetype2/2.11.1/)
 
-  windows版需要复制一个文件夹到源码目录，脚本已经写到premake里
+  只有这个版本被测试过，暂时不建议使用新的版本
 
 * [Irrlicht-1.8.5](https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip)
 
@@ -43,7 +43,7 @@
 
   不支持5.2及更早的版本
 
-* [SQLite](https://www.sqlite.org/download.html)
+* [SQLite3](https://www.sqlite.org/download.html)
 
 * [irrKlang](https://www.ambiera.com/irrklang/downloads.html)
 
