@@ -100,6 +100,34 @@ cd ..
 
 就可以用VS打开build文件夹里的YGOPro.sln解决方案并编译了
 
+此时目录结构应该看起来是这样：
+```
+├─build
+├─cmake
+├─event
+│  └─include
+├─freetype
+│  ├─include
+│  └─src
+├─gframe
+├─irrKlang
+│  ├─bin
+│  ├─include
+│  └─lib
+├─irrlicht
+│  ├─include
+│  └─source
+│      └─Irrlicht
+├─lua
+│  └─src
+├─ocgcore
+├─premake
+├─script
+├─sound
+├─sqlite3
+└─textures
+```
+
 ## 调试运行
 
 将生成的ygopro.exe放到项目根目录，并且保证文件夹里有数据库（cards.cdb）和deck文件夹和replay文件夹，和irrklang的dll（从irrklang\bin\win32-visualStudio复制）
