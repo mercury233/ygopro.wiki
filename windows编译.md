@@ -131,11 +131,13 @@ cd ..
 
 ## 调试运行
 
-保证项目根目录里有数据库（cards.cdb）和deck文件夹和replay文件夹，和irrklang的dll（从irrklang\bin\win32-visualStudio复制）
+从发行版里把`cards.cdb`和和`pics`文件夹和`deck`文件夹和`replay`文件夹复制到项目根目录
 
-将bin/release里生成的ygopro.exe放到项目根目录即可运行
+把irrklang的3个dll从`irrklang\bin\win32-visualStudio`复制到项目根目录
 
-建议在VS中指定工作目录为你正在使用的YGOPro目录以便直接调试
+然后将`bin\release`或`bin\debug`里生成的`ygopro.exe`复制到项目根目录即可运行
+
+也可以在VS中指定工作目录为你正在使用的YGOPro目录以便直接调试
 
 ### 使用irrKlang pro
 
