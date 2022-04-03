@@ -102,6 +102,7 @@ cd ..
 
 此时目录结构省略多余文件后应该看起来是这样：
 ```
+├─bin
 ├─build
 ├─cmake
 ├─event
@@ -130,7 +131,9 @@ cd ..
 
 ## 调试运行
 
-将生成的ygopro.exe放到项目根目录，并且保证文件夹里有数据库（cards.cdb）和deck文件夹和replay文件夹，和irrklang的dll（从irrklang\bin\win32-visualStudio复制）
+保证项目根目录里有数据库（cards.cdb）和deck文件夹和replay文件夹，和irrklang的dll（从irrklang\bin\win32-visualStudio复制）
+
+将bin/release里生成的ygopro.exe放到项目根目录即可运行
 
 建议在VS中指定工作目录为你正在使用的YGOPro目录以便直接调试
 
