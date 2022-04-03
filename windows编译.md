@@ -88,7 +88,9 @@ cd ..
 
 原版irrlicht不支持中文复制粘贴，不支持输入法，需要打补丁，进入irrlicht文件夹运行
 
-`patch -p1 < irrlicht.patch`
+```bash
+patch -p1 < irrlicht.patch
+```
 
 也可以直接使用[修改好的版本](https://github.com/mercury233/irrlicht)
 
@@ -96,7 +98,9 @@ cd ..
 
 安装premake5.exe并添加到path，或者直接放到项目文件夹，然后运行
 
-`premake5 vs2022`
+```
+premake5 vs2022
+```
 
 就可以用VS打开build文件夹里的YGOPro.sln解决方案并编译了
 
@@ -180,3 +184,8 @@ EDOPro与YGOPro不完全兼容，请参考[EDOPro的项目页](https://github.co
 ### linux编译后不能使用中文输入法
 
 irrlicht不支持，help wanted
+
+### 应用irrlicht.patch时报错
+
+用dos2unix或者unix2dos把patch文件和相应的源代码文件转成相同的CR/LF
+
