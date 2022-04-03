@@ -94,9 +94,9 @@ patch -p1 < irrlicht.patch
 
 也可以直接使用[修改好的版本](https://github.com/mercury233/irrlicht)
 
-## 生成VS项目文件并编译
+## 生成项目文件并编译
 
-安装premake5.exe并添加到path，或者直接放到项目文件夹，然后运行
+安装premake5.exe并添加到PATH，或者直接放到项目文件夹，然后运行
 
 ```
 premake5 vs2022
