@@ -1,6 +1,3 @@
-Draft
-
-***
 ## Preparation
 
 ### Download

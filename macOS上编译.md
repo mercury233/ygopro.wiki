@@ -1,4 +1,6 @@
-草稿
+注意：实验性，HELP WANTED
+
+笔者无意深究macOS的具体开发流程，所以只是粗略的跑通了编译步骤
 
 ***
 ## 准备工作
@@ -7,11 +9,15 @@
 
 * YGOPro发行版
 
-  用以获取**卡片数据库和卡图**，其中数据库是必备的
+  用以获取**卡片数据库和卡图和app**，其中数据库和app是必备的
 
 * git
 
   并且拥有github账号和[SSH的key](https://docs.github.com/cn/authentication/connecting-to-github-with-ssh)
+
+* homebrew
+
+* Xcode
 
 * [premake5](https://github.com/premake/premake-core/releases)
 
@@ -23,14 +29,14 @@
 
 ### 依赖库
 
-通过apt安装：
+通过brew安装：
 
-* libevent-dev
-* libfreetype6-dev
-* libgl1-mesa-dev
-* libglu1-mesa-dev
-* libsqlite3-dev
-* libxxf86vm-dev
+* freetype
+* libevent
+* libx11
+* sqlite
+* zlib
+* gpatch
 
 以下两个依赖库需要手工下载**源代码**并静态编译
 
@@ -71,6 +77,17 @@ cd ..
 
 * 将premake文件夹内`irrlicht`和`lua`文件夹复制到项目文件夹，其中包含了各个依赖库的premake描述文件，可以自行修改完善
 
+```bash
+cp -r ./premake/irrlicht .
+cp -r ./premake/lua .
+```
+
+### 把irrKlang的dylib安装到系统
+
+```bash
+cp ./irrklang/bin/macosx-gcc/libirrklang.dylib /usr/local/lib/
+```
+
 ### 为irrlicht打中文补丁
 
 原版irrlicht不支持中文，需要打补丁，进入irrlicht文件夹运行
@@ -81,12 +98,22 @@ patch -p1 < irrlicht.patch
 
 也可以直接使用[修改好的版本](https://github.com/mercury233/irrlicht)
 
+### 编译irrlicht，安装到系统
+
+```bash
+cd irrlicht
+cp -r include /usr/local/include/irrlicht
+cd source/Irrlicht/MacOSX
+xcodebuild -project MacOSX.xcodeproj
+cp build/Release/libIrrlicht.a /usr/local/lib/
+cd ../../../..
+```
 ## 生成项目文件并编译
 
 解压premake5程序放到项目文件夹，然后运行
 
 ```bash
-./premake5 gmake
+./premake5 gmake --cc=clang
 ```
 
 就可以进入build文件夹并`make`了
@@ -98,14 +125,11 @@ patch -p1 < irrlicht.patch
 ├── cmake
 ├── gframe
 ├── irrklang
-│   ├── bin
-│   └── include
+│   └── include
 ├── irrlicht
-│   ├── include
-│   └── source
-│       └── Irrlicht
+│   └── include
 ├── lua
-│   └── src
+│   └── src
 ├── obj
 ├── ocgcore
 ├── premake
@@ -118,4 +142,12 @@ patch -p1 < irrlicht.patch
 
 从发行版里把`cards.cdb`和`pics`文件夹和`deck`文件夹和`replay`文件夹`ln`到项目根目录
 
-然后将`bin\release`或`bin\debug`里生成的`ygopro`程序`ln`到项目根目录即可运行
+复制一个从其他地方下载的`ygopro.app`到项目根目录，把我们编译的主程序替换进去
+
+```
+cp ./bin/release/ygopro.app ./ygopro.app/Contents/MacOS/ygopro
+```
+
+然后可以双击`ygopro.app`的图标运行，或者 `./ygopro.app/Contents/MacOS/ygopro`运行
+
+_（TODO：生成个正常的包，像macOS上其他软件一样把静态文件都放到.app里面而不是外面）_

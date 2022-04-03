@@ -1,5 +1,3 @@
-Draft
-
 Note: experimental, HELP WANTED
 
 The author has no intention of delving into the specific development process of macOS, so he only roughly ran through the compilation steps
