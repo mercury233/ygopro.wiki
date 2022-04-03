@@ -155,7 +155,7 @@ irrKlang是商业软件，但其所有功能都是免费的，只是免费版发
 
 安装DirectX SDK后可能要重启电脑使PATH生效
 
-### 报_inflate_copyright等等已经定义
+### 报_inflate_copyright等已定义
 
 freetype 2.12.0存在问题，换2.11.1
 
