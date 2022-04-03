@@ -137,19 +137,18 @@ At this time, the directory structure should look like this after omitting redun
 
 ## Run and Debug
 
-从发行版里把`cards.cdb`和`pics`文件夹和`deck`文件夹和`replay`文件夹复制到项目根目录
+Copy `cards.cdb` and the `pics` folders, the `deck` folder and the 'replay' folder from the distribution to the project root directory
 
-把irrklang的3个dll从`irrklang\bin\win32-visualStudio`复制到项目根目录
+Copy the 3 dll of irrklang from `irrklang\bin\win32-visualStudio` to the project root directory
 
-然后将`bin\release`或`bin\debug`里生成的`ygopro.exe`复制到项目根目录即可运行
+Then copy `ygopro.exe` generated in `bin\release` or `bin\debug` to the project root directory to run
 
-也可以在VS中指定工作目录为你正在使用的YGOPro目录以便直接调试
+You can also specify the working directory in VS as the YGOPro directory you are using for direct debugging
 
-### 使用irrKlang pro
+### Using irrKlang pro
 
-irrKlang是商业软件，但其所有功能都是免费的，只是免费版发布的时候必须带dll不能静态编译，所以没必要使用它的pro版
+Irrklang is a commercial software, but all its features are free, but the free version must be released with DLL and cannot be statically compiled, so it is not necessary to use its pro version
 
-如果一定要用pro版，购买后可以把plugins里的ikpMP3一起编译了，具体过程略
+If you must use pro version, after purchase, you can compile ikpMP3 in plugins together. The specific process is omitted
 
-但在VS中调试时要用免费版的lib，pro版的lib不支持调试
-
+But in VS debugging, you need to use the free version of lib, and the pro version of lib does not support debugging
