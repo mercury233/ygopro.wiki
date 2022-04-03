@@ -31,7 +31,7 @@
 
   只有这个版本被测试过，新的版本可能可以用
 
-* [FreeType-2.12.0](https://sourceforge.net/projects/freetype/files/freetype2/2.11.1/)
+* [FreeType-2.11.1](https://sourceforge.net/projects/freetype/files/freetype2/2.11.1/)
 
   只有这个版本被测试过，暂时不建议使用新的版本
 
@@ -47,7 +47,7 @@
 
 * [irrKlang](https://www.ambiera.com/irrklang/downloads.html)
 
-  非开源，下载32位版，可在premake5.lua中修改USE_IRRKLANG来禁用，结果就是没有声音
+  非开源，下载32位版，可在premake5.lua中修改`USE_IRRKLANG`来禁用，结果就是没有声音
 
 ### 下载代码库
 
@@ -70,19 +70,19 @@ cd ..
 
 ### 安装依赖库
 
-* 将下载的libevent解压到项目文件夹，重命名为event
+* 将下载的libevent解压到项目文件夹，重命名为`event`
 
-* 将下载的freetype解压到项目文件夹，重命名为freetype
+* 将下载的freetype解压到项目文件夹，重命名为`freetype`
 
-* 将下载的irrlicht解压到项目文件夹，重命名为irrlicht
+* 将下载的irrlicht解压到项目文件夹，重命名为`irrlicht`
 
-* 将下载的irrKlang解压到项目文件夹，重命名为irrKlang
+* 将下载的irrKlang解压到项目文件夹，重命名为`irrKlang`
 
-* 将下载的lua解压到项目文件夹，重命名为lua
+* 将下载的lua解压到项目文件夹，重命名为`lua`
 
-* 将下载的sqlite解压到项目文件夹，重命名为sqlite3（注意有个3）
+* 将下载的sqlite解压到项目文件夹，重命名为`sqlite3`（**注意有个3**）
 
-* 将premake文件夹内所有文件夹复制到项目文件夹，其中包含了项目的描述文件，可以自行修改完善
+* 将premake文件夹内所有文件夹复制到项目文件夹，其中包含了各个依赖库的premake描述文件，可以自行修改完善
 
 ### 为irrlicht打中文补丁
 
@@ -90,7 +90,7 @@ cd ..
 
 `patch -p1 < irrlicht.patch`
 
-也可以直接clone[修改好的版本](https://github.com/mercury233/irrlicht)
+也可以直接使用[修改好的版本](https://github.com/mercury233/irrlicht)
 
 ## 生成VS项目文件并编译
 
@@ -100,7 +100,7 @@ cd ..
 
 就可以用VS打开build文件夹里的YGOPro.sln解决方案并编译了
 
-此时目录结构应该看起来是这样：
+此时目录结构省略多余文件后应该看起来是这样：
 ```
 ├─build
 ├─cmake
@@ -138,7 +138,7 @@ cd ..
 
 irrKlang是商业软件，但其所有功能都是免费的，只是免费版发布的时候必须带dll不能静态编译，所以没必要使用它的pro版
 
-如果一定要用，购买后可以把plugins里的ikpMP3一起编译了，具体过程略
+如果一定要用pro版，购买后可以把plugins里的ikpMP3一起编译了，具体过程略
 
 但在VS中调试时要用免费版的lib，pro版的lib不支持调试
 
@@ -151,6 +151,10 @@ irrKlang是商业软件，但其所有功能都是免费的，只是免费版发
 ### 报DirectX SDK相关的错误
 
 安装DirectX SDK后可能要重启电脑使PATH生效
+
+### 报_inflate_copyright等等已经定义
+
+freetype 2.12.0存在问题，换2.11.1
 
 ### 一大堆lua函数link不上
 
