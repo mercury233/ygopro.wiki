@@ -4,53 +4,58 @@
 ## 准备工作
 
 ### 下载
-一个可以正常使用的YGOPro发行版，用以获取**卡片数据库和卡图**，其中数据库是必备的
 
-**VS2019**（https://visualstudio.microsoft.com/zh-hans/vs/community/）
+* YGOPro发行版
 
-（VS2015及以上版本理论上可以用，未测试）
+  用以获取**卡片数据库和卡图**，其中数据库是必备的
 
-**DirectX SDK**（https://www.microsoft.com/en-us/download/details.aspx?id=6812）
+* [Visual Studio](https://visualstudio.microsoft.com/zh-hans/vs/community/)
 
-**git for windows**（https://gitforwindows.org/）
+  VS2015及以上版本理论上可以用，安装时选中**使用 C++ 的桌面开发**
 
-（并且拥有github账号和SSH的key）
+* [DirectX SDK](https://www.microsoft.com/zh-cn/download/details.aspx?id=6812)
 
-**premake5**（https://github.com/premake/premake-core/releases）
+* [git for windows](https://gitforwindows.org/)
 
-（cmake近期无人维护）
+  并且拥有github账号和[SSH的key](https://docs.github.com/cn/authentication/connecting-to-github-with-ssh)
 
-依赖库的安装目前在windows上没有成熟的解决方案，所以建议手工下载并静态编译
+* [premake5](https://github.com/premake/premake-core/releases)
 
-**libevent-2.0.22**（https://github.com/libevent/libevent/releases/download/release-2.0.22-stable/libevent-2.0.22-stable.tar.gz）
+  项目有两种描述文件premake和cmake，但cmake近期无人维护
 
-（只有这个版本被测试过，新的版本可能可以用）
+### 依赖库
 
-**FreeType**（https://sourceforge.net/projects/freetype/files/）
+依赖库的安装目前在windows上没有成熟的解决方案，所以建议手工下载**源代码**并静态编译
 
-（windows版需要复制一个文件夹到源码目录，脚本已经写到premake里）
+* [libevent-2.0.22](https://github.com/libevent/libevent/releases/tag/release-2.0.22-stable)
 
-**Irrlicht-1.8.5**（https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip）
+  只有这个版本被测试过，新的版本可能可以用
 
-（只有这个版本被测试过，新的版本可能可以用）
+* [FreeType](https://sourceforge.net/projects/freetype/files/)
 
-**Lua-5.4**（https://www.lua.org/download.html）
+  windows版需要复制一个文件夹到源码目录，脚本已经写到premake里
 
-（不支持5.2及更早的版本）
+* [Irrlicht-1.8.5](https://downloads.sourceforge.net/irrlicht/irrlicht-1.8.5.zip)
 
-**SQLite**（https://www.sqlite.org/download.html）
+  只有这个版本被测试过，而且需要打中文支持的补丁才能用
 
-**irrKlang**（https://www.ambiera.com/irrklang/downloads.html）
+* [Lua-5.4](https://www.lua.org/download.html)
 
-（非开源，下载32位版。可在premake5.lua中修改USE_IRRKLANG来禁用，结果就是没有声音）
+  不支持5.2及更早的版本
+
+* [SQLite](https://www.sqlite.org/download.html)
+
+* [irrKlang](https://www.ambiera.com/irrklang/downloads.html)
+
+  非开源，下载32位版，可在premake5.lua中修改USE_IRRKLANG来禁用，结果就是没有声音
 
 ### 下载代码库
 
 使用`git clone`即可，clone时加`--recursive`来同时克隆子模块，或者完成后运行`git submodule update --init`
 
-进入两个子模块文件夹checkout到master
+clone完成后需要分别进入`ocgcore`和`script`两个子模块文件夹checkout到master分支
 
-## 安装依赖库
+### 安装依赖库
 
 * 将下载的libevent解压到项目文件夹，重命名为event
 
@@ -70,7 +75,9 @@
 
 `patch -p1 < irrlicht.patch`
 
-### 用premake生成VS项目文件
+也可以直接clone[修改好的版本](https://github.com/mercury233/irrlicht)
+
+## 用premake生成VS项目文件
 
 安装premake5.exe并添加到path，或者直接放到项目文件夹，然后运行
 
@@ -96,11 +103,11 @@ irrklang是商业软件，但其所有功能都是免费的，只是免费版发
 
 ### clone时报ssh错误
 
-自行查找设置ssh key的方法
+自行查找设置ssh key的方法，或者手动把子模块也改成https协议，或者手动下载
 
-### 报dxsdk
+### 报DirectX SDK相关的错误
 
-安装dxsdk
+安装DirectX SDK后可能要重启电脑使PATH生效
 
 ### 一大堆lua函数link不上
 
@@ -108,7 +115,7 @@ lua必须用C++编译，不能用C编译，很多预编译的lua都是C编译的
 
 ### 找不到irrklang.dll
 
-从irrklang\bin\win32-visualStudio复制那3个dll到ygopro文件夹
+从irrklang\bin\win32-visualStudio复制那3个dll到YGOPro文件夹
 
 ### 不支持XP系统
 
