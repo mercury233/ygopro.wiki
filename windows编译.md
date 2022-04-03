@@ -55,6 +55,19 @@
 
 clone完成后需要分别进入`ocgcore`和`script`两个子模块文件夹checkout到master分支
 
+具体命令：
+```bash
+git clone git@github.com:Fluorohydride/ygopro.git
+cd ygopro
+git submodule update --init
+cd ocgcore/
+git checkout master 
+cd ..
+cd script/
+git checkout master 
+cd ..
+```
+
 ### 安装依赖库
 
 * 将下载的libevent解压到项目文件夹，重命名为event
@@ -62,6 +75,8 @@ clone完成后需要分别进入`ocgcore`和`script`两个子模块文件夹chec
 * 将下载的freetype解压到项目文件夹，重命名为freetype
 
 * 将下载的irrlicht解压到项目文件夹，重命名为irrlicht
+
+* 将下载的irrKlang解压到项目文件夹，重命名为irrKlang
 
 * 将下载的lua解压到项目文件夹，重命名为lua
 
@@ -77,11 +92,11 @@ clone完成后需要分别进入`ocgcore`和`script`两个子模块文件夹chec
 
 也可以直接clone[修改好的版本](https://github.com/mercury233/irrlicht)
 
-## 用premake生成VS项目文件
+## 生成VS项目文件并编译
 
 安装premake5.exe并添加到path，或者直接放到项目文件夹，然后运行
 
-`premake5 vs2019`
+`premake5 vs2022`
 
 就可以用VS打开build文件夹里的YGOPro.sln解决方案并编译了
 
@@ -91,9 +106,9 @@ clone完成后需要分别进入`ocgcore`和`script`两个子模块文件夹chec
 
 建议在VS中指定工作目录为你正在使用的YGOPro目录以便直接调试
 
-### 使用irrklang pro
+### 使用irrKlang pro
 
-irrklang是商业软件，但其所有功能都是免费的，只是免费版发布的时候必须带dll不能静态编译，所以没必要使用它的pro版
+irrKlang是商业软件，但其所有功能都是免费的，只是免费版发布的时候必须带dll不能静态编译，所以没必要使用它的pro版
 
 如果一定要用，购买后可以把plugins里的ikpMP3一起编译了，具体过程略
 
@@ -119,7 +134,7 @@ lua必须用C++编译，不能用C编译，很多预编译的lua都是C编译的
 
 ### 不支持XP系统
 
-在vs的installer里选择安装v141的xp支持，在premake里改
+在VS的Installer里选择安装v141的XP支持，在premake里改
 
 ### linux编译后不能使用中文输入法
 
