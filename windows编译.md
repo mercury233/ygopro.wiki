@@ -171,6 +171,10 @@ lua必须用C++编译，不能用C编译，很多预编译的lua都是C编译的
 
 在VS的Installer里选择安装v141的XP支持，在premake里改
 
+### 我用的EDOPro
+
+EDOPro与YGOPro不完全兼容，请参考[EDOPro的项目页](https://github.com/edo9300/edopro)
+
 ### linux编译后不能使用中文输入法
 
 irrlicht不支持，help wanted
