@@ -116,6 +116,6 @@ patch -p1 < irrlicht.patch
 
 ## 调试运行
 
-从发行版里把`cards.cdb`和和`pics`文件夹和`deck`文件夹和`replay`文件夹`ln`到项目根目录
+从发行版里把`cards.cdb`和`pics`文件夹和`deck`文件夹和`replay`文件夹`ln`到项目根目录
 
 然后将`bin\release`或`bin\debug`里生成的`ygopro`程序`ln`到项目根目录即可运行
