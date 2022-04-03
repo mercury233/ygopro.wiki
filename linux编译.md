@@ -75,7 +75,9 @@ cd ..
 
 原版irrlicht不支持中文，需要打补丁，进入irrlicht文件夹运行
 
-`patch -p1 < irrlicht.patch`
+```bash
+patch -p1 < irrlicht.patch
+```
 
 也可以直接使用[修改好的版本](https://github.com/mercury233/irrlicht)
 
@@ -83,7 +85,9 @@ cd ..
 
 解压premake5程序放到项目文件夹，然后运行
 
-`premake5 gmake`
+```bash
+./premake5 gmake
+```
 
 就可以进入build文件夹并`make`了
 
