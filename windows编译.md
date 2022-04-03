@@ -135,7 +135,7 @@ premake5 vs2022
 
 ## 调试运行
 
-从发行版里把`cards.cdb`和和`pics`文件夹和`deck`文件夹和`replay`文件夹复制到项目根目录
+从发行版里把`cards.cdb`和`pics`文件夹和`deck`文件夹和`replay`文件夹复制到项目根目录
 
 把irrklang的3个dll从`irrklang\bin\win32-visualStudio`复制到项目根目录
 
