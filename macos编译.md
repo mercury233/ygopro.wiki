@@ -11,7 +11,7 @@
 
 * YGOPro发行版
 
-  用以获取**卡片数据库和卡图**，其中数据库是必备的
+  用以获取**卡片数据库和卡图和app**，其中数据库和app是必备的
 
 * git
 
@@ -79,37 +79,64 @@ cd ..
 
 * 将premake文件夹内`irrlicht`和`lua`文件夹复制到项目文件夹，其中包含了各个依赖库的premake描述文件，可以自行修改完善
 
+```bash
+cp -r ./premake/irrlicht .
+cp -r ./premake/lua .
+```
+
 ### 把irrKlang的dylib安装到系统
 
-`cp ./irrklang/bin/macosx-gcc/libirrklang.dylib /usr/local/lib/`
+```
+cp ./irrklang/bin/macosx-gcc/libirrklang.dylib /usr/local/lib/
+```
 
 ### 为irrlicht打中文补丁
 
 原版irrlicht不支持中文，需要打补丁，进入irrlicht文件夹运行
 
-`patch -p1 < irrlicht.patch`
+```
+patch -p1 < irrlicht.patch
+```
 
 也可以直接使用[修改好的版本](https://github.com/mercury233/irrlicht)
 
-### 编译irrlicht，可选安装到系统
+### 编译irrlicht，安装到系统
 
 ```bash
 cd irrlicht
-#cp -r include /usr/local/include/irrlicht
+cp -r include /usr/local/include/irrlicht
 cd source/Irrlicht/MacOSX
 xcodebuild -project MacOSX.xcodeproj
-#cp build/Release/libIrrlicht.a /usr/local/lib/
+cp build/Release/libIrrlicht.a /usr/local/lib/
+cd ../../../..
 ```
 ## 生成项目文件并编译
 
 解压premake5程序放到项目文件夹，然后运行
 
-`premake5 gmake --cc=clang`
+```
+./premake5 gmake --cc=clang
+```
 
 就可以进入build文件夹并`make`了
 
 此时目录结构省略多余文件后应该看起来是这样：
 ```
+├── bin
+├── build
+├── cmake
+├── gframe
+├── irrklang
+│   └── include
+├── irrlicht
+│   └── include
+├── lua
+│   └── src
+├── ocgcore
+├── premake
+├── script
+├── sound
+└── textures
 ```
 
 ## 调试运行
@@ -117,6 +144,9 @@ xcodebuild -project MacOSX.xcodeproj
 从发行版里把`cards.cdb`和和`pics`文件夹和`deck`文件夹和`replay`文件夹`ln`到项目根目录
 
 复制一个从其他地方下载的`ygopro.app`到项目根目录
-`cp ./bin/release/ygopro.app ./ygopro.app/Contents/MacOS/ygopro`
+```
+cp ./bin/release/ygopro.app ./ygopro.app/Contents/MacOS/ygopro
+```
 然后可以双击`ygopro.app`的图标运行，或者 `./ygopro.app/Contents/MacOS/ygopro`运行
+
 _（TODO：生成个正常的包，像macOS上其他应用一样把静态文件都放到.app里面而不是外面）_
