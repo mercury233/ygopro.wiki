@@ -86,7 +86,7 @@ cp -r ./premake/lua .
 
 ### 把irrKlang的dylib安装到系统
 
-```
+```bash
 cp ./irrklang/bin/macosx-gcc/libirrklang.dylib /usr/local/lib/
 ```
 
@@ -94,7 +94,7 @@ cp ./irrklang/bin/macosx-gcc/libirrklang.dylib /usr/local/lib/
 
 原版irrlicht不支持中文，需要打补丁，进入irrlicht文件夹运行
 
-```
+```bash
 patch -p1 < irrlicht.patch
 ```
 
@@ -114,7 +114,7 @@ cd ../../../..
 
 解压premake5程序放到项目文件夹，然后运行
 
-```
+```bash
 ./premake5 gmake --cc=clang
 ```
 
@@ -132,6 +132,7 @@ cd ../../../..
 │   └── include
 ├── lua
 │   └── src
+├── obj
 ├── ocgcore
 ├── premake
 ├── script
@@ -143,10 +144,12 @@ cd ../../../..
 
 从发行版里把`cards.cdb`和和`pics`文件夹和`deck`文件夹和`replay`文件夹`ln`到项目根目录
 
-复制一个从其他地方下载的`ygopro.app`到项目根目录
+复制一个从其他地方下载的`ygopro.app`到项目根目录，把我们编译的主程序替换进去
+
 ```
 cp ./bin/release/ygopro.app ./ygopro.app/Contents/MacOS/ygopro
 ```
+
 然后可以双击`ygopro.app`的图标运行，或者 `./ygopro.app/Contents/MacOS/ygopro`运行
 
-_（TODO：生成个正常的包，像macOS上其他应用一样把静态文件都放到.app里面而不是外面）_
+_（TODO：生成个正常的包，像macOS上其他软件一样把静态文件都放到.app里面而不是外面）_
